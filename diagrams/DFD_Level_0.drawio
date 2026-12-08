@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T16:15:00.000Z" agent="ScamXRay" version="24.0.0">
+  <diagram id="dfd0" name="DFD Level 0">
+    <mxGraphModel dx="1300" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Central Process -->
+        <mxCell id="p0" value="&lt;b&gt;(0)&lt;br/&gt;ScamXRay&lt;br/&gt;Threat Intelligence&lt;br/&gt;&amp;amp; Scam Detection&lt;br/&gt;System&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.5;fontSize=14;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="460" y="130" width="260" height="260" as="geometry" />
+        </mxCell>
+
+        <!-- External Entities -->
+        <mxCell id="ee-user" value="&lt;b&gt;END USER&lt;/b&gt;&lt;br/&gt;(Student / Citizen)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="30" y="215" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-groq" value="&lt;b&gt;GROQ LLM&lt;/b&gt;&lt;br/&gt;SERVICE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="30" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-infra" value="&lt;b&gt;INTERNET&lt;/b&gt;&lt;br/&gt;INFRASTRUCTURE&lt;br/&gt;(DNS / TLS / RDAP)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="215" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-op" value="&lt;b&gt;OPENPHISH&lt;/b&gt;&lt;br/&gt;FEED SERVICE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="425" width="230" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-hf" value="&lt;b&gt;HUGGING FACE&lt;/b&gt;&lt;br/&gt;MODEL HUB" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=13;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="475" y="555" width="230" height="85" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flows -->
+        <mxCell id="f1" value="Message Text, URL,&lt;br/&gt;Screenshot / Image" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-user" target="p0">
+          <mxGeometry x="-0.05" y="18" relative="1" as="geometry"><mxPoint y="-18" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f2" value="Risk Report, Highlights,&lt;br/&gt;Verdicts &amp;amp; Safety Tips" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="ee-user">
+          <mxGeometry x="0.05" y="-20" relative="1" as="geometry"><mxPoint y="22" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="f3" value="Text, Flags &amp;amp; Prompt" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="ee-groq">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-16" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f4" value="LLM Score &amp;amp; Advice" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-groq" target="p0">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="18" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="f5" value="DNS / TLS / RDAP / HTTP Probes" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="ee-infra">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-16" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f6" value="IPs, Cert, Domain Age, Status" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-infra" target="p0">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="18" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="f7" value="Feed Refresh Request" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="ee-op">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-16" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f8" value="Active Phishing List" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-op" target="p0">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="18" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="f9" value="Model Weights&lt;br/&gt;Fetch Request" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="ee-hf">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="-55" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="f10" value="Pretrained ViT /&lt;br/&gt;Smaug Weights" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-hf" target="p0">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="55" as="offset" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
