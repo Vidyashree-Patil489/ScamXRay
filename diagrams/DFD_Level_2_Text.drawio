@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T16:15:00.000Z" agent="ScamXRay" version="24.0.0">
+  <diagram id="dfd2-text" name="DFD Level 2 - Process 2.0">
+    <mxGraphModel dx="1450" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Boundary Boxes & Store -->
+        <mxCell id="in-1" value="&lt;b&gt;FROM PROCESS 1.0&lt;br/&gt;(Sanitized Text / OCR)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="25" y="255" width="195" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="&lt;b&gt;D1: ML Model &amp;amp;&lt;br/&gt;Vectorizer Store&lt;/b&gt;" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=1;right=0;top=1;bottom=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="260" y="535" width="195" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ee-groq" value="&lt;b&gt;GROQ LLM&lt;br/&gt;SERVICE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="100" width="175" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="out-5" value="&lt;b&gt;TO PROCESS 5.0&lt;br/&gt;(Text Threat Result)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fdf8ee;strokeColor=#1e3a5f;strokeWidth=2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="615" width="190" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Subprocesses 2.1 - 2.6 -->
+        <mxCell id="p21" value="&lt;b&gt;2.1&lt;br/&gt;Apply Context&lt;br/&gt;&amp;amp; Negation&lt;br/&gt;Guards&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="290" y="215" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p22" value="&lt;b&gt;2.2&lt;br/&gt;Evaluate Rules&lt;br/&gt;&amp;amp; Extract&lt;br/&gt;Spans&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="580" y="60" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p23" value="&lt;b&gt;2.3&lt;br/&gt;Predict ML&lt;br/&gt;Fraud&lt;br/&gt;Probability&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="580" y="495" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p24" value="&lt;b&gt;2.4&lt;br/&gt;Generate&lt;br/&gt;Grounded AI&lt;br/&gt;Explanation&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="880" y="60" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p25" value="&lt;b&gt;2.5&lt;br/&gt;Compute&lt;br/&gt;Composite Score&lt;br/&gt;&amp;amp; Floors&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="880" y="345" width="150" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p26" value="&lt;b&gt;2.6&lt;br/&gt;Classify Scam&lt;br/&gt;Category &amp;amp;&lt;br/&gt;Radar&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2.2;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="345" width="150" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Flows -->
+        <mxCell id="f1" value="Normalized Text" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="in-1" target="p21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" value="Guarded Text" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p21" target="p22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" value="Text Tokens" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p21" target="p23"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f4" value="TF-IDF / LR" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="d1" target="p23"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f5" value="Rule Flags + Spans" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p22" target="p24"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f6" value="Rule Score" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p22" target="p25"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f7" value="ML Score" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p23" target="p24"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f8" value="ML Score" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p23" target="p25"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="f9" value="Prompt" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p24" target="ee-groq"><mxGeometry relative="1" as="geometry"><mxPoint y="-14" as="offset" /></mxGeometry></mxCell>
+        <mxCell id="f10" value="JSON Advice" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ee-groq" target="p24"><mxGeometry relative="1" as="geometry"><mxPoint y="14" as="offset" /></mxGeometry></mxCell>
+        <mxCell id="f11" value="LLM Score" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p24" target="p25"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f12" value="Final Score" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p25" target="p26"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f13" value="Matched Rules &amp;amp; Spans" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p22" target="p26">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="20" />
+              <mxPoint x="1370" y="20" />
+              <mxPoint x="1370" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f14" value="Category, Radar,&lt;br/&gt;Spans &amp;amp; Advice" style="strokeColor=#1e3a5f;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p26" target="out-5"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

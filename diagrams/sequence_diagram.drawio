@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net" modified="2026-12-06T16:15:00.000Z" agent="ScamXRay" version="24.0.0">
+  <diagram id="seq-1" name="UML Sequence Diagram">
+    <mxGraphModel dx="1450" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Lifelines -->
+        <mxCell id="l1" value="&lt;b&gt;React SPA&lt;br/&gt;(+Tesseract.js)&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2;size=60;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="210" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;Flask API&lt;br/&gt;(/analyze)&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2;size=60;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="320" y="20" width="210" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;Rule Engine&lt;br/&gt;&amp;amp; ML Model&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2;size=60;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="210" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="&lt;b&gt;URL Engine&lt;br/&gt;(SSRF/OpenPhish)&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2;size=60;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="880" y="20" width="210" height="710" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" value="&lt;b&gt;Groq LLM&lt;br/&gt;(gpt-oss-20b)&lt;/b&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#eef6fc;strokeColor=#1e3a5f;strokeWidth=2;size=60;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="20" width="210" height="710" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <mxCell id="m1" value="1. Local OCR (if screenshot)" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry x="0.1" y="75" relative="1" as="geometry">
+            <mxPoint x="145" y="120" as="sourcePoint" />
+            <mxPoint x="145" y="150" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="210" y="120" />
+              <mxPoint x="210" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. POST /analyze {text, url, input_type}" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="200" as="sourcePoint" />
+            <mxPoint x="425" y="200" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. get_rule_analysis() + get_ml_score()" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="265" as="sourcePoint" />
+            <mxPoint x="705" y="265" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. rule_score, matches, spans, ml_score" style="dashed=1;dashPattern=8 4;strokeColor=#7f1d1d;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="705" y="330" as="sourcePoint" />
+            <mxPoint x="425" y="330" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. analyze_url_comprehensive(url)" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="395" as="sourcePoint" />
+            <mxPoint x="985" y="395" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. url_verdict, threat_score, checks" style="dashed=1;dashPattern=8 4;strokeColor=#7f1d1d;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="460" as="sourcePoint" />
+            <mxPoint x="425" y="460" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. Grounded prompt (text &lt;=3k, flags, ml_score)" style="strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="525" as="sourcePoint" />
+            <mxPoint x="1265" y="525" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. JSON {explanation, safety_tips, llm_score} (or fallback)" style="dashed=1;dashPattern=8 4;strokeColor=#7f1d1d;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1265" y="585" as="sourcePoint" />
+            <mxPoint x="425" y="585" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. Composite score + Floors + classify_threat()" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1e3a5f;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry x="0.1" y="135" relative="1" as="geometry">
+            <mxPoint x="425" y="630" as="sourcePoint" />
+            <mxPoint x="425" y="660" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="490" y="630" />
+              <mxPoint x="490" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. HTTP 200 JSON Report (highlights, radar, verdicts)" style="dashed=1;dashPattern=8 4;strokeColor=#7f1d1d;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="705" as="sourcePoint" />
+            <mxPoint x="145" y="705" as="targetPoint" />
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
