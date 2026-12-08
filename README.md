@@ -15,30 +15,75 @@ ScamXRay was developed collaboratively by a four-member team, with each member c
 
 | # | Team Member | Primary Focus Areas |
 | :---: | :--- | :--- |
-| **1** | **Vidyashree Patil** (`@Vidyashree-Patil489`) | Backend API, Scam Detection Engine, ML/LLM Integration & Deployment |
-| **2** | **Preeksha Kumari** (`@prekshaku`) | URL Security & SSRF, AI Image Detection, Automated Testing, Design Diagrams & Planning |
-| **3** | **Riya Raj** | React Frontend, Client-Side OCR, Span Highlighting, Requirements, Report & Presentation |
-| **4** | **V Sanjana** | Team Coordination, Reviews, Collaborative Discussions & Project Support |
+| **1** | **Vidyashree Patil** (`@Vidyashree-Patil489`) | Text & OCR Scam Detection Engine, Rule-Based Detection, False-Positive Prevention, ML/LLM Integration & Threat Categorization |
+| **2** | **Preeksha Kumari** (`@prekshaku`) | URL Security & SSRF Protection, OpenPhish Reputation Checks, AI Image Detection, Backend Testing, System Design Diagrams & Project Planning |
+| **3** | **Riya Raj**  (`@Vriyaraj-17`) | 	React Frontend Development, Client-Side OCR, Results Dashboard & Span Highlighting, Frontend Testing, Requirements, Report & Presentation |
+| **4** | **V Sanjana**  (`@Sanjana-2508`) | Backend REST API, Composite Risk Scoring, Request Validation & Error Handling, Frontend–Backend Integration & Deployment Configuration |
 
-### 1. Vidyashree Patil — Backend Development, Scam Detection Engine & Deployment
-- **Backend API & Composite Scoring:** Built the Flask REST API (`/health`, `/analyze`, `/analyze-image`) and multi-layer scoring (**40% Rules / 35% AI / 25% ML**) with dynamic weight renormalization, **Evidence Floor (`>= 75`)**, and **AI/ML Agreement Floor (`>= 71`)**.
-- **Text & Scam Detection Engine:** Developed job and non-job scam rules (KYC, UPI, digital arrest, parcel, utility, investment, task, scholarship, loan extortion, remote-access) with negation and transactional false-positive guards for genuine OTPs, delivery alerts, and campus placement emails.
-- **ML, LLM & Highlighting:** Integrated the serialized TF-IDF + Logistic Regression model, Groq LLM grounded explanations with fallback handling, category classification, character-offset matching, and suspicious link highlighting.
-- **Deployment & Repo Management:** Configured Render deployment (`render.yaml`, Gunicorn `Procfile`), split dependency files, Vercel frontend environment wiring, and repository setup.
+### 1. Vidyashree Patil — Text & OCR Scam Detection Engine, ML/LLM Integration
 
-### 2. Preeksha Kumari — URL Security, AI Image Detection, System Design & Planning
-- **URL Security & SSRF Protection:** Built URL threat analysis using the 12-hour cached OpenPhish feed, 15 structural indicators (lookalikes, punycode, `@` userinfo, redirects, shorteners, executable downloads), and strict SSRF blocking for private, loopback, link-local, and cloud metadata IPs.
-- **Infrastructure Verification:** Integrated concurrent DNS, TLS, RDAP domain age (`> 365` days), and HTTP checks resolving four verdicts (`Malicious`, `Suspicious`, `No threat found`, `Unknown`).
-- **AI Image Detection & Automated Testing:** Implemented Pillow byte-level validation (`5 MB` / `25 MP` guards), in-memory AI image model integration, and backend `unittest` suites/fixtures.
-- **System Design & Project Planning:** Contributed to architecture, DFDs, UML diagrams, WBS, Kanban project board, 6-week Gantt schedule, RACI, and Risk Register.
+Vidyashree was responsible for developing the core text-based scam detection engine, combining rule-based detection, machine learning, and LLM-based analysis to identify suspicious messages while minimizing false positives.
+
+**Key Contributions:**
+
+- **Scam Detection Rules:** Developed job and non-job scam detection rules covering KYC fraud, UPI scams, digital arrest, utility disconnection, parcel scams, investment fraud, task scams, scholarships, loan extortion, remote access, and gift-card impersonation.
+- **False-Positive Prevention:** Implemented negation and transactional guards to avoid flagging genuine OTP messages, delivery updates, campus placement emails, and legitimate recruitment communications.
+- **ML Integration:** Integrated the trained TF-IDF vectorizer and Logistic Regression model (`model.pkl`, `vectorizer.pkl`) for machine-learning-based scam probability prediction.
+- **LLM Integration & Analysis:** Integrated Groq LLM-based explanations with fallback handling when the API is unavailable.
+- **Threat Categorization & Highlighting:** Developed category classification based on detected rule points, exact character-offset matching, and suspicious link highlighting.
+
+**Major Files Handled:**  
+`backend/services/rule_engine.py`, `backend/services/category_classifier.py`, `backend/services/predictor.py`, `backend/services/analyzer.py`, and `backend/models/`.
+
+---
+
+### 2. Preeksha Kumari — URL Security, AI Image Detection, Testing & System Design
+
+Preeksha was responsible for developing the URL security and AI image detection modules, strengthening backend security, and contributing to system design and project planning.
+
+**Key Contributions:**
+
+- **URL Threat Analysis:** Integrated the OpenPhish threat intelligence feed with a 12-hour cache and structural URL indicators covering lookalike domains, punycode, suspicious redirects, URL shorteners, and other deceptive patterns.
+- **SSRF Protection & Verification:** Implemented protections against private, loopback, link-local, and cloud metadata IP addresses, alongside concurrent DNS, TLS, RDAP, and HTTP verification checks with four possible URL verdicts.
+- **AI Image Detection:** Implemented image validation using Pillow, including 5 MB file-size and 25-megapixel limits, and integrated the lazily loaded AI image detection model.
+- **Backend Automated Testing:** Developed backend `unittest` suites and test fixtures to verify URL analysis, security protections, image validation, and detection functionality.
+- **System Design & Project Planning:** Contributed to architecture diagrams, DFDs, UML diagrams, Work Breakdown Structure (WBS), Kanban board, Gantt schedule, RACI matrix, and Risk Register.
+
+**Major Files Handled:**  
+`backend/services/url_analyzer.py`, `backend/services/reputation.py`, `backend/services/smaug_detector.py`, and `backend/tests/`, along with project planning and design documentation.
+
+---
 
 ### 3. Riya Raj — Frontend Development, OCR, Testing & Documentation
-- **Frontend & Results Dashboard:** Developed the React 19 + Vite UI across Text, URL, Screenshot OCR, and AI Image workflows with circular risk gauges, layer score cards, dynamic 5-axis Risk Radar, and highlighted threat indicators.
-- **Client-Side OCR & Span Highlighting:** Integrated browser-side `Tesseract.js` via `useOCR` (zero-upload privacy) and Unicode-safe overlapping span highlighting for high-risk and cautionary phrases.
-- **Testing, Requirements, Report & Slides:** Contributed to frontend automated tests, linting, production builds, Requirements documentation, Final CCA Report assembly, and presentation slides/demo rehearsal.
 
-### 4. V Sanjana — Collaborative Project Support
-- Contributed to collaborative project discussions, team coordination, reviews, and development/demonstration support activities.
+Riya was responsible for developing the user-facing React application, implementing browser-based OCR and result visualization, and contributing to testing and project documentation.
+
+**Key Contributions:**
+
+- **React Frontend Development:** Built the React + Vite interface for text analysis, URL scanning, screenshot OCR, and AI image detection workflows.
+- **Results Dashboard:** Developed result visualization components, including circular risk gauges, layer score cards, a dynamic Risk Radar, and threat indicators.
+- **Client-Side OCR:** Integrated Tesseract.js through the `useOCR` hook, enabling screenshot text extraction directly in the browser without uploading screenshots for OCR processing.
+- **Span Highlighting:** Implemented Unicode-safe text highlighting with support for overlapping high-risk and cautionary phrase spans.
+- **Frontend Testing:** Contributed to automated frontend tests, linting, and production build verification.
+- **Requirements & Documentation:** Prepared project requirements documentation, contributed to the final CCA report, and developed presentation slides and supported live demo rehearsal.
+
+**Major Files Handled:**  
+`frontend/src/` including `Analyzer.jsx`, `Results.jsx`, `AIImageDetection.jsx`, `AIImageResults.jsx`, `Dashboard.jsx`, `SecurityAwareness.jsx`, `Settings.jsx`, and `hooks/useOCR.js`, along with `frontend/tests/` and project documentation.
+
+### 4. V Sanjana — Backend Core, Composite Scoring & Deployment
+
+Sanjana contributed to the core backend infrastructure of ScamXRay, handling API development, multi-layer risk scoring, frontend-backend connectivity, and deployment configuration.
+
+**Key Contributions:**
+
+- **Flask REST API:** Implemented `/health`, `/analyze`, and `/analyze-image` endpoints for health checks, text/URL analysis, and AI image detection.
+- **Validation & Error Handling:** Added request validation and error handling for invalid inputs, unsupported files, and backend failures.
+- **Composite Risk Scoring:** Implemented the 40% Rules, 35% AI, and 25% ML scoring mechanism with dynamic weight renormalization.
+- **Scoring Thresholds:** Added the Evidence Floor (minimum 75 when strong rule evidence reaches 75) and Agreement Floor (minimum 71 when AI confidence is at least 80 and ML confidence at least 60).
+- **Integration & Deployment:** Configured frontend API connectivity and prepared Render/Gunicorn backend deployment and Vercel environment settings.
+
+**Major Files Handled:**  
+`backend/app.py`, `backend/requirements.txt`, `backend/requirements-image.txt`, `backend/Procfile`, `render.yaml`, and `frontend/src/config.js`.
 
 > *All team members collaborated during integration, verification, project reviews, and final demonstration preparation.*
 
