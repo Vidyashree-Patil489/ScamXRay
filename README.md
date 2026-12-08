@@ -17,7 +17,7 @@ ScamXRay was developed collaboratively by a four-member team, with each member c
 | :---: | :--- | :--- |
 | **1** | **Vidyashree Patil** (`@Vidyashree-Patil489`) | Text & OCR Scam Detection Engine, Rule-Based Detection, False-Positive Prevention, ML/LLM Integration & Threat Categorization |
 | **2** | **Preeksha Kumari** (`@prekshaku`) | URL Security & SSRF Protection, OpenPhish Reputation Checks, AI Image Detection, Backend Testing, System Design Diagrams & Project Planning |
-| **3** | **Riya Raj**  (`@Vriyaraj-17`) | 	React Frontend Development, Client-Side OCR, Results Dashboard & Span Highlighting, Frontend Testing, Requirements, Report & Presentation |
+| **3** | **Riya Raj**  (`@riyaraj-17`) | 	React Frontend Development, Client-Side OCR, Results Dashboard & Span Highlighting, Frontend Testing, Requirements, Report & Presentation |
 | **4** | **V Sanjana**  (`@Sanjana-2508`) | Backend REST API, Composite Risk Scoring, Request Validation & Error Handling, Frontend–Backend Integration & Deployment Configuration |
 
 ### 1. Vidyashree Patil — Text & OCR Scam Detection Engine, ML/LLM Integration
