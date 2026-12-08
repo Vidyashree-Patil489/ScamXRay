@@ -2,7 +2,55 @@
 
 Multi-layer threat intelligence and scam detection platform for digital messages, suspicious links, and job communications.
 
+> **Course:** Software Engineering — Continuous Comprehensive Assessment (CCA Team Project, 20 Marks)  
+> **Mapping:** CO1, CO3, CO5 | **SDG 9** — Industry, Innovation & Infrastructure  
+> **Repository:** [https://github.com/Vidyashree-Patil489/ScamXRay](https://github.com/Vidyashree-Patil489/ScamXRay)  
+> **Project Board:** [https://github.com/Vidyashree-Patil489/ScamXRay/projects](https://github.com/Vidyashree-Patil489/ScamXRay/projects)
+
 ScamXRay is designed for students, job seekers, and everyday users to inspect suspicious recruitment notices, employment offers, unexpected messages, links, and screenshots before engaging or sharing sensitive information. It combines deterministic pattern matching, a machine learning classifier, URL infrastructure verification, and generative AI explanations into a unified analysis pipeline.
+
+## Team Contributions
+
+ScamXRay was developed collaboratively by a four-member team, with each member contributing across implementation, testing, system design, planning, and documentation.
+
+| # | Team Member | Primary Focus Areas |
+| :---: | :--- | :--- |
+| **1** | **Vidyashree Patil** (`@Vidyashree-Patil489`) | Backend API, Scam Detection Engine, ML/LLM Integration & Deployment |
+| **2** | **Preeksha Kumari** (`@prekshaku`) | URL Security & SSRF, AI Image Detection, Automated Testing, Design Diagrams & Planning |
+| **3** | **Riya Raj** | React Frontend, Client-Side OCR, Span Highlighting, Requirements, Report & Presentation |
+| **4** | **V Sanjana** | Team Coordination, Reviews, Collaborative Discussions & Project Support |
+
+### 1. Vidyashree Patil — Backend Development, Scam Detection Engine & Deployment
+- **Backend API & Composite Scoring:** Built the Flask REST API (`/health`, `/analyze`, `/analyze-image`) and multi-layer scoring (**40% Rules / 35% AI / 25% ML**) with dynamic weight renormalization, **Evidence Floor (`>= 75`)**, and **AI/ML Agreement Floor (`>= 71`)**.
+- **Text & Scam Detection Engine:** Developed job and non-job scam rules (KYC, UPI, digital arrest, parcel, utility, investment, task, scholarship, loan extortion, remote-access) with negation and transactional false-positive guards for genuine OTPs, delivery alerts, and campus placement emails.
+- **ML, LLM & Highlighting:** Integrated the serialized TF-IDF + Logistic Regression model, Groq LLM grounded explanations with fallback handling, category classification, character-offset matching, and suspicious link highlighting.
+- **Deployment & Repo Management:** Configured Render deployment (`render.yaml`, Gunicorn `Procfile`), split dependency files, Vercel frontend environment wiring, and repository setup.
+
+### 2. Preeksha Kumari — URL Security, AI Image Detection, System Design & Planning
+- **URL Security & SSRF Protection:** Built URL threat analysis using the 12-hour cached OpenPhish feed, 15 structural indicators (lookalikes, punycode, `@` userinfo, redirects, shorteners, executable downloads), and strict SSRF blocking for private, loopback, link-local, and cloud metadata IPs.
+- **Infrastructure Verification:** Integrated concurrent DNS, TLS, RDAP domain age (`> 365` days), and HTTP checks resolving four verdicts (`Malicious`, `Suspicious`, `No threat found`, `Unknown`).
+- **AI Image Detection & Automated Testing:** Implemented Pillow byte-level validation (`5 MB` / `25 MP` guards), in-memory AI image model integration, and backend `unittest` suites/fixtures.
+- **System Design & Project Planning:** Contributed to architecture, DFDs, UML diagrams, WBS, Kanban project board, 6-week Gantt schedule, RACI, and Risk Register.
+
+### 3. Riya Raj — Frontend Development, OCR, Testing & Documentation
+- **Frontend & Results Dashboard:** Developed the React 19 + Vite UI across Text, URL, Screenshot OCR, and AI Image workflows with circular risk gauges, layer score cards, dynamic 5-axis Risk Radar, and highlighted threat indicators.
+- **Client-Side OCR & Span Highlighting:** Integrated browser-side `Tesseract.js` via `useOCR` (zero-upload privacy) and Unicode-safe overlapping span highlighting for high-risk and cautionary phrases.
+- **Testing, Requirements, Report & Slides:** Contributed to frontend automated tests, linting, production builds, Requirements documentation, Final CCA Report assembly, and presentation slides/demo rehearsal.
+
+### 4. V Sanjana — Collaborative Project Support
+- Contributed to collaborative project discussions, team coordination, reviews, and development/demonstration support activities.
+
+> *All team members collaborated during integration, verification, project reviews, and final demonstration preparation.*
+
+## Software Engineering CCA Deliverables
+
+| Folder | Deliverables |
+| :--- | :--- |
+| [`requirements/`](./requirements) | [requirements.md](./requirements/requirements.md) — Problem statement, stakeholders, scope, FR/NFRs, assumptions & Iterative/Incremental process model justification |
+| [`planning/`](./planning) | [WBS.md](./planning/WBS.md), [Gantt_Chart.xlsx](./planning/Gantt_Chart.xlsx), [RACI.md](./planning/RACI.md), [Risk_Register.md](./planning/Risk_Register.md) & Kanban board tracking |
+| [`diagrams/`](./diagrams) | [architecture.png](./diagrams/architecture.png) ([.drawio](./diagrams/architecture.drawio) / [.md](./diagrams/architecture.md)), [process_model.png](./diagrams/process_model.png) ([.drawio](./diagrams/process_model.drawio)), balanced [DFD_Level_0](./diagrams/DFD_Level_0.png) / [Level_1](./diagrams/DFD_Level_1.png) / [Level_2_Text](./diagrams/DFD_Level_2_Text.png) / [Level_2_URL](./diagrams/DFD_Level_2_URL.png), [data-dictionary.md](./diagrams/data-dictionary.md), [sequence_diagram.png](./diagrams/sequence_diagram.png) |
+| [`report/`](./report) | [ethics.md](./report/ethics.md) (6-area ethical issue-mitigation table & citations) and [ScamXRay_CCA_Report.pdf](./report/ScamXRay_CCA_Report.pdf) |
+| [`presentation/`](./presentation) | Team presentation slides covering problem, process model, planning board, design models, GitHub workflow, ethics & live demo |
 
 ## Features
 
@@ -221,12 +269,17 @@ In-memory classification endpoint to determine whether an image is likely AI-gen
 ## Project Structure
 
 ```
-Scam-X-Ray/
+ScamXRay/
 ├── .env.example              # Template for root environment variables
 ├── .gitattributes            # Line ending normalization and binary file tracking
 ├── .gitignore                # Git ignore patterns for Python, Node, and secrets
-├── README.md                 # Project documentation
+├── README.md                 # Project & CCA documentation
 ├── render.yaml               # Blueprint specification for Render deployment (light tier)
+├── requirements/             # Software Requirements Specification (requirements.md)
+├── planning/                 # WBS.md, Gantt_Chart.xlsx, RACI.md, Risk_Register.md
+├── diagrams/                 # Architecture, Process Model, DFD L0/L1/L2, Data Dictionary & Sequence Diagram
+├── report/                   # ethics.md & ScamXRay_CCA_Report.pdf
+├── presentation/             # Team presentation deck
 ├── backend/                  # Flask REST API and threat detection services
 │   ├── .env.example          # Template for backend environment variables
 │   ├── .gitignore            # Backend-specific ignore rules
@@ -294,8 +347,8 @@ Scam-X-Ray/
 Clone the project repository to your local system and enter the project folder:
 
 ```bash
-git clone https://github.com/Vidyashree-Patil489/Scam-X-Ray.git
-cd Scam-X-Ray
+git clone https://github.com/Vidyashree-Patil489/ScamXRay.git
+cd ScamXRay
 ```
 
 ### Backend Setup
